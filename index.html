@@ -1085,6 +1085,7 @@ function openModalHtml(ti,me,html){$('#mTitle').textContent=ti;$('#mMeta').textC
 function setModalActions(list){var box=$('#mActions');box.innerHTML='';list.forEach(function(a){var b=document.createElement('button');b.type='button';b.textContent=a.t;b.className=a.primary?'ok':'no';b.addEventListener('click',function(){$('#modal').classList.remove('open');a.fn()});box.appendChild(b)})}
 function nowStr(){var d=new Date();function p(n){return (n<10?'0':'')+n}return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes())}
 function todayAt(h,m,ss){var d=new Date();function p(n){return (n<10?'0':'')+n}return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+' '+p(h)+':'+p(m)+':'+p(ss)}
+function todayHM(h,m){var d=new Date();function p(n){return (n<10?'0':'')+n}return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+' '+p(h)+':'+p(m)}
 $('#modalClose').addEventListener('click',function(){$('#modal').classList.remove('open')});
 $('#modal').addEventListener('click',function(e){if(e.target===this)this.classList.remove('open')});
 
@@ -1694,7 +1695,7 @@ var GJX_WHO={name:'彭于晏',sex:true,lines:['航空学院（云南交通技师
 var LEAVES={
  A:{crumb:['首页','请假管理'],stampPass:true,secTitle:'请假信息',who:GJX_WHO,tlOutline:true,foot:'休假中',note:'以上为截图示例内容，不连接学校真实系统',
    fields:[['请假类型','事假'],['请假去向','离校不离市'],['详细地址','云南省昆明市呈贡县东方广场'],['开始时间',todayAt(8,30,0)],['结束时间',todayAt(17,0,0)],['统计时长','0天8小时30分钟'],['紧急联系人','彭于晏'],['紧急联系人电话','15687155308'],['请假理由','配眼镜'],['请假状态','审核通过','blue'],['销假状态','休假中'],['请假附件','']],
-   steps:[{t:'申请',time:'2026-11-10 10:15',who:'彭于晏',done:1},{t:'班主任审核',time:'2026-11-11 09:42',who:'穆兴',done:1},{t:'申请',time:'2026-12-01 22:29',who:'彭于晏',done:1},{t:'班主任审核',time:'2026-12-02 09:10',who:'穆兴',extra:'同意',done:1},{t:'结束',cur:1}]},
+   steps:[{t:'申请',time:todayHM(10,15),who:'彭于晏',done:1},{t:'班主任审核',time:todayHM(9,42),who:'穆兴',done:1},{t:'申请',time:todayHM(22,29),who:'彭于晏',done:1},{t:'班主任审核',time:todayHM(9,10),who:'穆兴',extra:'同意',done:1},{t:'结束',cur:1}]},
  C:{crumb:['首页','请假管理'],stampPass:true,secTitle:'请假信息',who:GJX_WHO,tlOutline:true,foot:'已销假',footGray:true,note:'以上为截图示例内容，不连接学校真实系统',
    fields:[['请假类型','事假'],['开始时间','2026-11-09 11:38:00'],['结束时间','2026-11-09 21:00:00'],['统计时长','0天9小时22分钟'],['请假理由','家里有事'],['请假状态','审核通过','blue'],['销假状态','已销假'],['请假附件','']],
    steps:[{t:'申请',time:'2026-11-09 11:39',who:'彭于晏',done:1},{t:'班主任审核',who:'穆兴',extra:'同意',done:1},{t:'结束',cur:1}]},
